@@ -1,0 +1,291 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background:
+        radial-gradient(circle at top left, #fff7fb 0%, transparent 35%),
+        radial-gradient(circle at bottom right, #fceeff 0%, transparent 30%),
+        linear-gradient(135deg, #fff8fc, #fdf4ff, #fffafc);
+
+    color: #5f5566;
+    font-family: 'Poppins', Arial, sans-serif;
+    min-height: 100vh;
+    padding: 50px;
+    overflow-x: hidden;
+}
+
+/* ===== FUNDO ===== */
+
+body::before,
+body::after{
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: -1;
+    opacity: .4;
+}
+
+body::before{
+    top: -100px;
+    left: -100px;
+    background: #ffd8eb;
+}
+
+body::after{
+    bottom: -100px;
+    right: -100px;
+    background: #e9d8ff;
+}
+
+/* ===== HEADER ===== */
+
+header{
+    margin-bottom: 45px;
+}
+
+header ul{
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+header a,
+button{
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+/* ===== LINKS ===== */
+
+header a{
+    color: #7a5c70;
+    background: rgba(255,255,255,.75);
+    padding: 13px 26px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,192,220,.5);
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 8px 20px rgba(255,192,220,.15),
+        inset 0 1px 0 rgba(255,255,255,.7);
+}
+
+header a:hover{
+    transform: translateY(-3px);
+}
+
+/* ===== TITULOS ===== */
+
+h1{
+    font-size: 44px;
+    margin-bottom: 38px;
+    color: #d88bb2;
+}
+
+#lista-despesas h2{
+    color: #d89ab9;
+    margin-bottom: 24px;
+    font-size: 30px;
+}
+
+/* ===== FORM ===== */
+
+section{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+select,
+input{
+    width: 370px;
+    padding: 16px 18px;
+    margin-top: 16px;
+
+    background: rgba(255,255,255,.72);
+
+    border: 1px solid rgba(255,210,230,.7);
+    border-radius: 18px;
+
+    color: #6a5a68;
+    font-size: 15px;
+
+    backdrop-filter: blur(10px);
+
+    transition: .3s ease;
+
+    box-shadow:
+        0 8px 18px rgba(255,192,220,.12),
+        inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+#descricao,
+hr{
+    width: 540px;
+}
+
+input::placeholder{
+    color: #c1a6b7;
+}
+
+select:hover,
+input:hover{
+    border-color: #f2b8d4;
+    transform: translateX(3px);
+}
+
+select:focus,
+input:focus{
+    outline: none;
+    border-color: #e9b2d0;
+    background: rgba(255,255,255,.92);
+}
+
+/* ===== LINHA ===== */
+
+hr{
+    height: 3px;
+    border: none;
+    margin-top: 25px;
+    border-radius: 999px;
+
+    background: linear-gradient(
+        to right,
+        transparent,
+        #f5bfd9,
+        #e9d8ff,
+        transparent
+    );
+}
+
+/* ===== BOTÃO ===== */
+
+button{
+    margin-top: 28px;
+    padding: 15px 38px;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        135deg,
+        #ffd7ea,
+        #f6d8ff
+    );
+
+    color: #755f6c;
+    font-size: 16px;
+    font-weight: 700;
+
+    box-shadow:
+        0 10px 24px rgba(255,192,220,.18),
+        inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+button:hover{
+    transform: translateY(-4px);
+}
+
+/* ===== LISTA ===== */
+
+#lista-despesas{
+    margin-top: 55px;
+    max-width: 1200px;
+}
+
+/* ===== CARD ===== */
+
+.card-despesa{
+    position: relative;
+
+    background: rgba(255,255,255,.7);
+    border: 1px solid rgba(255,220,235,.6);
+    border-radius: 24px;
+
+    padding: 20px 24px;
+    margin-bottom: 20px;
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 10px 28px rgba(255,192,220,.12),
+        inset 0 1px 0 rgba(255,255,255,.7);
+
+    transition: .3s ease;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    overflow: hidden;
+}
+
+.card-despesa::before{
+    content: "";
+    position: absolute;
+
+    width: 120px;
+    height: 120px;
+
+    border-radius: 50%;
+
+    background: rgba(255,220,235,.3);
+
+    top: -40px;
+    right: -40px;
+}
+
+.card-despesa:hover{
+    transform: translateY(-4px);
+}
+
+/* ===== INFO ===== */
+
+.info{
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.info p{
+    color: #7f6d7b;
+    font-size: 15px;
+}
+
+.info strong{
+    color: #d88bb2;
+}
+
+/* ===== RESPONSIVO ===== */
+
+@media(max-width: 700px){
+
+    body{
+        padding: 25px;
+    }
+
+    select,
+    input,
+    #descricao,
+    hr,
+    button{
+        width: 100%;
+    }
+
+    .card-despesa,
+    .info{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    h1{
+        font-size: 32px;
+    }
+}
